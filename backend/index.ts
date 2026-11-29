@@ -24,6 +24,12 @@ app.use(cors());
 app.use(express.json());
 
 const signupSchema = z.object({
+    firstname: z.string(),
+
+    middlename: z.string(),
+
+    lastname: z.string(),
+
     username: z.string()
     .min(3,"Username must be at least 3 characters")
     .max(10,"Username cannot exceed 10 characters"),
@@ -70,7 +76,10 @@ app.post('/api/v1/signup',async (req,res)=>{
         }
 
         const user = result.data;
-        const UserDB = await userModel.create({
+        await userModel.create({
+            firstname: user.firstname,
+            middlename: user.middlename,
+            lastname: user.lastname,
             username: user.username,
             password: user.password
         })
@@ -78,24 +87,13 @@ app.post('/api/v1/signup',async (req,res)=>{
             message:"You are signed up!"
         })        
     }
-    // catch(err:any){
-    //     if(err.code==11000){
-    //       return res.status(403).send("Username taken!")  
-    //     }
- 
-    //     return res.status(500).send("Server Error 500!")
-    // }
+
     catch (err: any) {
-    console.log("FULL ERROR:", err);
-    console.log("ERROR CODE:", err.code);
-    console.log("KEY PATTERN:", err.keyPattern);
-    console.log("KEY VALUE:", err.keyValue);
+        if (err.code === 11000) {
+            return res.status(403).send("Username taken!");
+        }
 
-    if (err.code === 11000) {
-        return res.status(403).send("Username taken!");
-    }
-
-    return res.status(500).send("Server Error 500!");
+        return res.status(500).send("Server Error 500!");
 }
 });
 

@@ -8,6 +8,9 @@ const uri:any = process.env.MONGO_URI
 await mongoose.connect(uri);
 
 const userSchema = new mongoose.Schema({
+    firstname:String,
+    middlename:String,
+    lastname:String,
     username: {
         type: String ,
         unique: true
