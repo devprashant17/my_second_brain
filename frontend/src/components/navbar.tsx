@@ -202,7 +202,7 @@ export default function Navbar({ refreshContent }: NavbarProps){
                             <div className='text-[#757A70] text-[12px]'>Personal Settings</div>
                             <div className='text-[25px] font-bold'>Your Profile </div>
                         </div>
-                        <SquareX className='ml-[200px] h-10 w-10 text-slate-600' onClick={() => setOpen(false)} />
+                        <SquareX className='ml-[200px] h-10 w-10 text-slate-600' onClick={() => setShowProfile(false)} />
                     </div>
                     
                     <div className='flex flex-col justify-around'>
