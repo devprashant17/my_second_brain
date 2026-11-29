@@ -135,7 +135,7 @@ app.post('/api/v1/signin',async (req,res)=>{
     }
 });
 
-app.get('/api/v1/username',authentication,async (req,res)=>{
+app.get('/api/v1/profile',authentication,async (req,res)=>{
     try{
         const userId = res.locals.userId;
 
@@ -145,7 +145,9 @@ app.get('/api/v1/username',authentication,async (req,res)=>{
 
 
         return res.status(200).json({
-            username: user?.username
+            username: user?.username,
+            firstname: user?.firstname,
+            lastname: user?.lastname
         });
     }
     catch(err){
@@ -337,6 +339,34 @@ app.delete('/api/v1/content',authentication,async (req,res)=>{
     }
 });
 
+app.get('/api/v1/brain/share',authentication,async (req,res)=>{
+    try{
+        const userId = res.locals.userId;
+
+        let user: any = await userModel.findOne({
+            _id: userId
+        });
+
+        if(!user){
+            return res.status(404).send("User not found!");
+        }
+
+        if(!user.share){
+            return res.status(200).json({share:false});
+        }
+
+        else{
+            return res.status(200).json({
+                share: user.share,
+                shareLink: user.shareLink
+            })
+        }
+    }
+    catch{
+        return res.status(500).send("Server Error 500!");
+    }
+});
+
 app.post('/api/v1/brain/share',authentication,async (req,res)=>{
     try{
         const share = req.body.share;
@@ -356,7 +386,9 @@ app.post('/api/v1/brain/share',authentication,async (req,res)=>{
             },{
                 share: false
             });
-            return res.status(200).send("Sharing is disabled!");
+            return res.status(200).json({
+                msg:"Sharing is disabled!"
+            });
         }
 
         user = await userModel.findOneAndUpdate({
@@ -377,7 +409,7 @@ app.post('/api/v1/brain/share',authentication,async (req,res)=>{
             user = updatedUser;
         }
 
-        const link = `http://localhost:3000/api/v1/brain/${user.shareLink}`;
+        const link = user.shareLink;
 
         return res.status(200).json({
             link: link

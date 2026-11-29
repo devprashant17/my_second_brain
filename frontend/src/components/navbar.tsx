@@ -11,9 +11,26 @@ import ShareToggle from './sharetoggle';
 function Dropdown(props: any){
     const [open,setOpen] = useState(false);
 
+    async function fetchUsername(){
+        const response = await fetch(`${BACKEND_URL}/api/v1/profile`,{
+            headers:{
+                "Content-Type":"application/json",
+                token :localStorage.getItem("token") || ""
+            }
+        });
+
+        const data = await response.json();
+
+        props.setFirstname(data.firstname);
+        props.setLastname(data.lastname);
+        props.setUsername(data.username);
+    }
+
+    fetchUsername();
+
     return (
         <section className='relative flex'>
-            <div className='cursor-pointer ml-2 flex items-center text-[14px] text-slate-500' onClick={()=>{setOpen(!open)}}>prashant.karki</div>
+            <div className='cursor-pointer ml-2 flex items-center text-[14px] text-slate-500' onClick={()=>{setOpen(!open)}}>{props.username}</div>
             {!open && (<img src={downarrow} onClick={()=>{setOpen(!open)}} className='h-6 w-6'/>)}
             {open && (<img src={downarrow} onClick={()=>{setOpen(!open)}} className='rotate-180 h-6 w-6'/>)}
             {open&& (
@@ -42,6 +59,9 @@ export default function Navbar({ refreshContent }: NavbarProps){
     const [open,setOpen] = useState(false);
     const [logoutMessage, setLogoutMessage] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
+    const [username,setUsername] = useState("");
+    const [firstname,setFirstname] = useState("");
+    const [lastname,setLastname] = useState("");
 
     function logout(){
         localStorage.removeItem("token");
@@ -105,7 +125,7 @@ export default function Navbar({ refreshContent }: NavbarProps){
             </div>
             <div id="profile" className='flex items-center m-2 ml-20'>
                 <img src={user} className='h-8 w-8 flex items-center rounded-full border-2 border-[#ffc300]'/>
-                <Dropdown setShowProfile={setShowProfile} showProfile={showProfile} logoutMessage={logoutMessage} setLogoutMessage={setLogoutMessage}/>
+                <Dropdown lastname={firstname} setLastname={setLastname} firstname={firstname} setFirstname={setFirstname} username={username} setUsername={setUsername} setShowProfile={setShowProfile} showProfile={showProfile} logoutMessage={logoutMessage} setLogoutMessage={setLogoutMessage}/>
             </div>
         </div>
         {open && (
@@ -196,7 +216,7 @@ export default function Navbar({ refreshContent }: NavbarProps){
                     onClick={() => setOpen(false)}
                 />
 
-                <div className="relative z-10  bg-[#E2E3DC]  p-6 rounded-xl shadow-xl">
+                <div className="relative z-10  bg-[#E2E3DC] w-[28vw]  p-6 rounded-xl shadow-xl">
                     <div className='flex justify-between mb-7'>
                         <div>
                             <div className='text-[#757A70] text-[12px]'>Personal Settings</div>
@@ -208,12 +228,12 @@ export default function Navbar({ refreshContent }: NavbarProps){
                     <div className='flex flex-col justify-around'>
                         <div className='mb-7'>
                             <div className='mb-2 text-slate-700 text-[12px]'>Full Name</div>
-                            <div id="full name"className="w-full border-slate-400 border-[1px] rounded-md p-2" >Prashant Karki</div>
+                            <div id="full name"className="w-full border-slate-400 border-[1px] rounded-md p-2" >{firstname} {lastname}</div>
                         </div>
 
                         <div className='mb-7'>
                             <div className='mb-2 text-slate-700 text-[12px]'>Username</div>
-                            <div id="full name"className="w-full border-slate-400 border-[1px] rounded-md p-2" >pkarki</div>
+                            <div id="full name"className="w-full border-slate-400 border-[1px] rounded-md p-2" >{username}</div>
                         </div>
 
                         <ShareToggle />
