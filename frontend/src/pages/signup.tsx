@@ -31,13 +31,14 @@ export default function SignUp(){
                     password:password
                 })
             });
-
+            
             if(response.ok){
                 const data = await response.json();
-                console.log(data);
+
+                localStorage.setItem("token",data.token);
                 console.log("Signed Up Successfully!");
 
-                navigate("/");
+                navigate("/dashboard");
             }
             else if(response.status == 411){
                 setResponseCode(411);

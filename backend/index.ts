@@ -84,7 +84,16 @@ app.post('/api/v1/signup',async (req,res)=>{
             username: user.username,
             password: user.password
         })
+
+        const foundUser:any = await userModel.findOne({
+            username: user.username,
+            password: user.password
+        });
+
+        const token = jwt.sign({userId:foundUser._id},JWT_SECRET); 
+
         return res.status(200).json({
+            token:token,
             message:"You are signed up!"
         })        
     }
