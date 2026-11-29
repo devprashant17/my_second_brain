@@ -7,6 +7,8 @@ import brain from '../assets/brain.png'
 import { Eye, EyeOff } from "lucide-react";
 
 export default function SignUp(){
+    const [firstName,setFirstName] = useState("");
+    const [lastName,setLastName] = useState("");
     const [username,setUsername] = useState(""); 
     const [password,setPassword] = useState("");
     const [responseCode,setResponseCode] = useState(200);
@@ -23,6 +25,8 @@ export default function SignUp(){
                     "Content-Type": "application/json"
                 },
                 body:JSON.stringify({
+                    firstname:firstName,
+                    lastname:lastName,
                     username:username,
                     password:password
                 })
@@ -30,7 +34,7 @@ export default function SignUp(){
 
             if(response.ok){
                 const data = await response.json();
-                localStorage.setItem("token",data.token);
+                console.log(data);
                 console.log("Signed Up Successfully!");
 
                 navigate("/");
@@ -72,8 +76,14 @@ export default function SignUp(){
                     <div className="text-slate-100 text-[35px] font-bold" >Create your account</div>
                     <div className="text-slate-500 text-[15px] mb-[2vh]" >Fill up the details!</div>
                     
+                    <div>Name</div>
+                    <div className="flex">
+                        <input className=" border-2 hover:border-slate-700 border-slate-800 bg-slate-900 pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] mr-[1vw] h-[5vh] w-[10vw] rounded-lg text-white" id="firstname" type="text" placeholder="First Name" onChange={(e)=>setFirstName(e.target.value)}/>
+                        <input className=" border-2 hover:border-slate-700 border-slate-800 bg-slate-900 pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[9vw] rounded-lg text-white" id="lastname" type="text" placeholder="Last Name" onChange={(e)=>setLastName(e.target.value)}/>   
+                    </div> 
                     <div>Username</div>
                     <div><input className=" border-2 hover:border-slate-700 border-slate-800 bg-slate-900 pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[20vw] rounded-lg text-white" id="user" type="text" placeholder="Name123" onChange={(e)=>setUsername(e.target.value)}/></div>
+                    
                     <div>Password</div>
                     <div className="relative w-[20vw]">
                         <input className="border-2 hover:border-slate-700 border-slate-800 bg-slate-900 hover: pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[20vw] rounded-lg text-white bg-[#0606459]" id="pass" type={showPassword ? "text" : "password"} placeholder="Create your password" onChange={(e)=>setPassword(e.target.value)}/>

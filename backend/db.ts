@@ -9,7 +9,6 @@ await mongoose.connect(uri);
 
 const userSchema = new mongoose.Schema({
     firstname:String,
-    middlename:String,
     lastname:String,
     username: {
         type: String ,

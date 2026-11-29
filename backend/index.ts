@@ -26,8 +26,6 @@ app.use(express.json());
 const signupSchema = z.object({
     firstname: z.string(),
 
-    middlename: z.string(),
-
     lastname: z.string(),
 
     username: z.string()
@@ -72,13 +70,16 @@ app.post('/api/v1/signup',async (req,res)=>{
     
     try{
         if(!result.success){
-            return res.status(411).send("Error in input");
+            
+            return res.status(411).json({
+                message: "Error in input",
+                errors: result.error.issues
+            });
         }
 
         const user = result.data;
         await userModel.create({
             firstname: user.firstname,
-            middlename: user.middlename,
             lastname: user.lastname,
             username: user.username,
             password: user.password
@@ -89,6 +90,8 @@ app.post('/api/v1/signup',async (req,res)=>{
     }
 
     catch (err: any) {
+        console.log(err);
+
         if (err.code === 11000) {
             return res.status(403).send("Username taken!");
         }
