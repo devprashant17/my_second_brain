@@ -38,9 +38,6 @@ function Dropdown(props: any){
                     <li onClick={()=> props.setShowProfile(true)}  className="cursor-pointer px-4 py-2 hover:bg-gray-100">
                         Profile
                     </li>
-                    <li className="cursor-pointer px-4 py-2 hover:bg-gray-100">
-                        Settings
-                    </li>
                     <li onClick={()=> props.setLogoutMessage(true)}   
                         className="cursor-pointer px-4 py-2 hover:bg-gray-100">
                         Logout
