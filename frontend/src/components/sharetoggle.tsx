@@ -72,7 +72,9 @@ function ShareToggle() {
             <div className={`flex mt-2 ${share?"visible":"invisible"}`}>
                 <div className="mr-2 ">Share Link:</div>
                 <div className="font-bold">{link}</div>
-                <Copy className="text-slate-500 hover:text-black active:text-slate-500 ml-2 h-5 w-5"/>
+                <Copy className="text-slate-500 hover:text-black active:text-slate-500 ml-2 h-5 w-5" onClick={()=>{
+                    navigator.clipboard.writeText(link);
+                }}/>
             </div>
         </div>
 

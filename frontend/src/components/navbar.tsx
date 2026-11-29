@@ -2,7 +2,7 @@ import logo from '../assets/hero.png';
 import user from '../assets/user.png';
 import downarrow from '../assets/down-arrow.png';
 import search from '../assets/search.png';
-import { useState,useRef } from 'react';
+import { useState,useRef,useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Upload, SquareX } from 'lucide-react';
 import { BACKEND_URL } from '../config';
@@ -52,16 +52,18 @@ function Dropdown(props: any){
 }
 
 interface NavbarProps {
+    contents: any[];
     refreshContent: () => Promise<void>;
 }
 
-export default function Navbar({ refreshContent }: NavbarProps){
+export default function Navbar({contents, refreshContent }: NavbarProps){
     const [open,setOpen] = useState(false);
     const [logoutMessage, setLogoutMessage] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
     const [username,setUsername] = useState("");
     const [firstname,setFirstname] = useState("");
     const [lastname,setLastname] = useState("");
+    const [tagsArray,setTagsArray] = useState<string[]>([]);;
 
     function logout(){
         localStorage.removeItem("token");
@@ -72,6 +74,28 @@ export default function Navbar({ refreshContent }: NavbarProps){
     const linkRef = useRef<HTMLInputElement>(null);
     const typeRef = useRef<HTMLSelectElement>(null);
     const tagRef = useRef<HTMLInputElement>(null);
+
+    async function fetchTags() {
+        const response = await fetch(`${BACKEND_URL}/api/v1/content`, {
+            headers: {
+                token: localStorage.getItem("token") || ""
+            }
+        });
+    
+        const data = await response.json();
+    
+        const allTags: string[] = data.content.flatMap(
+            (content: any) => content.tags as string[]
+        );
+
+        let uniqueTags: string[]|null = [...new Set<string>(allTags)];
+    
+        setTagsArray(uniqueTags);
+    }
+    
+        useEffect(() => {
+            fetchTags();
+        }, []);
 
     async function addContent(){
         const title = titleRef.current?.value;
@@ -125,7 +149,7 @@ export default function Navbar({ refreshContent }: NavbarProps){
             </div>
             <div id="profile" className='flex items-center m-2 ml-20'>
                 <img src={user} className='h-8 w-8 flex items-center rounded-full border-2 border-[#ffc300]'/>
-                <Dropdown lastname={firstname} setLastname={setLastname} firstname={firstname} setFirstname={setFirstname} username={username} setUsername={setUsername} setShowProfile={setShowProfile} showProfile={showProfile} logoutMessage={logoutMessage} setLogoutMessage={setLogoutMessage}/>
+                <Dropdown contents={contents} lastname={firstname} setLastname={setLastname} firstname={firstname} setFirstname={setFirstname} username={username} setUsername={setUsername} setShowProfile={setShowProfile} showProfile={showProfile} logoutMessage={logoutMessage} setLogoutMessage={setLogoutMessage}/>
             </div>
         </div>
         {open && (
@@ -241,11 +265,11 @@ export default function Navbar({ refreshContent }: NavbarProps){
 
                         <div className='grid gap-[2px] grid-cols-2  bg-gray-400 border-2 border-slate-400 rounded-lg'>
                             <div className='flex p-3 flex-col  bg-[#E2E3DC] justify-center items-center'>
-                                <div className='font-bold'>6</div>
+                                <div className='font-bold'>{contents.length}</div>
                                 <div className='text-[11px]'>SAVED ITEMS</div>
                             </div>
                             <div className='flex flex-col  bg-[#E2E3DC] justify-center items-center'>
-                                <div className='font-bold'>10</div>
+                                <div className='font-bold'>{tagsArray?.length}</div>
                                 <div className='text-[11px]'>TAGS</div>
                             </div>
                         </div>

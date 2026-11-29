@@ -14,8 +14,6 @@ interface MainpageProps {
     refreshContent: (id: string, fav: boolean) => void;
 }
 
-
-
 export default function AllContent({ open, contents, setContents, handleFavChange, refreshContent }: MainpageProps){
     const [gridview,setGridView] = useState(true);
 
