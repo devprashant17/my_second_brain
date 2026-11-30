@@ -50,10 +50,11 @@ function Dropdown(props: any){
 
 interface NavbarProps {
     contents: any[];
+    setContents: React.Dispatch<React.SetStateAction<any[]>>;
     refreshContent: () => Promise<void>;
 }
 
-export default function Navbar({contents, refreshContent }: NavbarProps){
+export default function Navbar({contents, setContents, refreshContent }: NavbarProps){
     const [open,setOpen] = useState(false);
     const [logoutMessage, setLogoutMessage] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
@@ -61,8 +62,6 @@ export default function Navbar({contents, refreshContent }: NavbarProps){
     const [firstname,setFirstname] = useState("");
     const [lastname,setLastname] = useState("");
     const [tagsArray,setTagsArray] = useState<string[]>([]);
-    // const [searchText,setSearchText] = useState("");
-
 
     function logout(){
         localStorage.removeItem("token");
@@ -88,7 +87,8 @@ export default function Navbar({contents, refreshContent }: NavbarProps){
 
         const data = await response.json();
 
-        console.log(data);
+        setContents(data.content);
+
     }
 
     async function fetchTags() {

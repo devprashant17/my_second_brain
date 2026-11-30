@@ -18,8 +18,6 @@ interface MainpageProps {
 export default function Dashboard({ open, contents, setContents, handleFavChange, refreshContent   }: MainpageProps){
     const [gridview,setGridView] = useState(true);
 
-    
-
     function SummaryCard(){
         return <div className='flex items-center p-3 pr-5 pl-5 rounded-xl bg-[#F7F7F2] border-[2px] border-'>
             <img src={hero} className='h-7 w-7 mr-5'/>

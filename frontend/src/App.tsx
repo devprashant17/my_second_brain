@@ -110,35 +110,35 @@ export default function App() {
                 <Route path="/signup" element={ <SignUp /> } />
                 <Route path="/dashboard" element={
                     <>
-                        <Navbar contents={contents}   refreshContent={refreshContent}/>
+                        <Navbar contents={contents} setContents={setContents}   refreshContent={refreshContent}/>
                         <Sidebar open={open} setOpen={setOpen} />
                         <Dashboard open={open} refreshContent={refreshContent}  contents={contents}  setContents={setContents} handleFavChange={handleFavChange}/>
                         <Footer />
                     </>} />
                 <Route path="/content" element={
                     <>
-                        <Navbar contents={contents}   refreshContent={refreshContent} />
+                        <Navbar contents={contents} setContents={setContents}   refreshContent={refreshContent} />
                         <Sidebar open={open} setOpen={setOpen} />
                         <AllContent open={open} refreshContent={refreshContent}  contents={contents} setContents={setContents} handleFavChange={handleFavChange}/>
                         <Footer />
                     </>} />
                 <Route path="/favourites" element={
                     <>
-                        <Navbar contents={contents}   refreshContent={refreshContent} />
+                        <Navbar contents={contents} setContents={setContents}   refreshContent={refreshContent} />
                         <Sidebar open={open} setOpen={setOpen} />
                         <Favourites refreshContent={refreshContent} open={open} contents={contents}  favcontents={favcontents} handleFavChange={handleFavChange}/>
                         <Footer />
                     </>} />
                 <Route path="/tags" element={
                     <>
-                        <Navbar contents={contents}   refreshContent={refreshContent} />
+                        <Navbar contents={contents} setContents={setContents}    refreshContent={refreshContent} />
                         <Sidebar open={open} setOpen={setOpen}  />
                         <TagsPage refreshContent={refreshContent} open={open} contents={contents} setContents={setContents}/>
                         <Footer />
                     </>} />
                 <Route path="/shared" element={
                     <>
-                        <Navbar contents={contents}  refreshContent={refreshContent} />
+                        <Navbar contents={contents} setContents={setContents}  refreshContent={refreshContent} />
                         <Sidebar open={open} setOpen={setOpen} />
                         <SharedBrain open={open}  contents={contents} setContents={setContents}/>
                         <Footer />
