@@ -60,7 +60,9 @@ export default function Navbar({contents, refreshContent }: NavbarProps){
     const [username,setUsername] = useState("");
     const [firstname,setFirstname] = useState("");
     const [lastname,setLastname] = useState("");
-    const [tagsArray,setTagsArray] = useState<string[]>([]);;
+    const [tagsArray,setTagsArray] = useState<string[]>([]);
+    // const [searchText,setSearchText] = useState("");
+
 
     function logout(){
         localStorage.removeItem("token");
@@ -71,6 +73,23 @@ export default function Navbar({contents, refreshContent }: NavbarProps){
     const linkRef = useRef<HTMLInputElement>(null);
     const typeRef = useRef<HTMLSelectElement>(null);
     const tagRef = useRef<HTMLInputElement>(null);
+    const searchRef = useRef<HTMLInputElement>(null);
+
+    async function searchContent(){
+        const searchText = searchRef.current?.value;
+
+        console.log(searchText)
+
+        const response = await fetch(`${BACKEND_URL}/api/v1/content?search=${searchText || ""}`,{
+            headers:{
+                token: localStorage.getItem("token") || ""
+            }
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+    }
 
     async function fetchTags() {
         const response = await fetch(`${BACKEND_URL}/api/v1/content`, {
@@ -138,8 +157,8 @@ export default function Navbar({contents, refreshContent }: NavbarProps){
         </Link>
         <div id="navright" className='flex items-center'>
             <div className='bg-[#e9ecef] text-slate-300 flex items-center  rounded-full p-2 pr-10 pl-8 '>
-                <img src={search} className='cursor-pointer h-4 w-4 mr-7'/>
-                <input placeholder='Search content' className='bg-[#e9ecef] text-slate-900 focus:border-none focus:outline-none'/>
+                <img onClick={searchContent} src={search} className='cursor-pointer h-4 w-4 mr-7'/>
+                <input ref={searchRef} placeholder='Search content' className='bg-[#e9ecef] text-slate-900 focus:border-none focus:outline-none'/>
             </div>
                 
                 <div onClick={()=>{setOpen(true)}} className='cursor-pointer shadow-md rounded-xl pl-4 pr-5 pt-2 pb-2 ml-8 flex items-center bg-[#171916] hover:opacity-[90%] hover:shadow-md text-[#F5F6EF]'><Plus className=' mr-2 h-5 w-5' />Add Content  
