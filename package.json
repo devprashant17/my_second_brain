@@ -4,11 +4,11 @@
   "description": "We’re building a second brain app. An app where you can come, add content from various sources (Twitter, Youtube, Google docs) and store it in a centralized place.",
   "main": "index.js",
   "scripts": {
-  "build:backend": "tsc --build",
-  "build:frontend": "cd frontend && tsc --build",
-  "build": "npm run build:backend && npm run build:frontend",
-  "start": "node dist/backend/index.js"
-},
+    "build:backend": "tsc --build",
+    "build:frontend": "cd frontend && tsc --build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "start": "node dist/backend/index.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/devprashant17/my_second_brain.git"
@@ -24,6 +24,7 @@
   "dependencies": {
     "@types/jsonwebtoken": "^9.0.10",
     "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.0",
