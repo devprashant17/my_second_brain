@@ -6,7 +6,8 @@
   "scripts": {
   "build:backend": "tsc --build",
   "build:frontend": "cd frontend && tsc --build",
-  "build": "npm run build:backend && npm run build:frontend"
+  "build": "npm run build:backend && npm run build:frontend",
+  "start": "node dist/backend/index.js"
 },
   "repository": {
     "type": "git",

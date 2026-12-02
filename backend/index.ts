@@ -15,12 +15,15 @@ const JWT_SECRET:any = process.env.JWT_SECRET;
 const uri:any = process.env.MONGO_URI;
 await mongoose.connect(uri);
 
-app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", "http://localhost:5173");
-    next();
-});
+const allowedOrigins: string[] = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter((origin): origin is string => Boolean(origin));
 
-app.use(cors());
+app.use(cors({
+    origin: allowedOrigins
+}));
+
 app.use(express.json());
 
 const signupSchema = z.object({
@@ -474,7 +477,8 @@ app.get('/', (req, res) => {
     res.send("My Second Brain API is running!");
 });
 
-app.listen(3000,()=>{
-    console.log("Listening on port 3000........");
-})
+const PORT = process.env.PORT || 3000;
 
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
