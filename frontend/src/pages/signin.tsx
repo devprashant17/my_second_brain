@@ -75,7 +75,7 @@ export default function SignIn({ onSignIn }: SignInProps) {
                     <div><input className=" border-2 hover:border-slate-700 border-slate-800 bg-slate-900 pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[20vw] rounded-lg text-white" id="user" type="text" placeholder="Name123" onChange={(e)=>setUsername(e.target.value)}/></div>
                     <div>Password</div>
                     <div className="relative w-[20vw]">
-                        <input className="border-2 hover:border-slate-700 border-slate-800 bg-slate-900 hover: pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[20vw] rounded-lg text-white bg-[#0606459]" id="pass" type={showPassword ? "text" : "password"} placeholder="Create your password" onChange={(e)=>setPassword(e.target.value)}/>
+                        <input className="border-2 hover:border-slate-700 border-slate-800 bg-slate-900 hover: pl-4 pr-3 py-2 mt-[1vh] mb-[3vh] h-[5vh] w-[20vw] rounded-lg text-white bg-[#0606459]" id="pass" type={showPassword ? "text" : "password"} placeholder="Enter your password" onChange={(e)=>setPassword(e.target.value)}/>
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
