@@ -17,6 +17,7 @@ await mongoose.connect(uri);
 
 const allowedOrigins: string[] = [
     "http://localhost:5173",
+    "https://mysecondbrain-delta.vercel.app/",
     process.env.FRONTEND_URL
 ].filter((origin): origin is string => Boolean(origin));
 
