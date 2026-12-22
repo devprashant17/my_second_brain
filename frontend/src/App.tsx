@@ -44,15 +44,10 @@ export default function App() {
         });
     
         const favdata = await favresponse.json();
-
-        console.log("Favorite API response:", favdata);
         setFavContents(favdata.content);
-        console.log(favcontents);
     }
 
     useEffect(() => {
-    console.log("Stored token:", localStorage.getItem("token"));
-
     refreshContent();
     refreshFavoriteContent();
 }, []);
