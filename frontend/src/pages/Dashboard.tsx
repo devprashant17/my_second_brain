@@ -63,7 +63,7 @@ export default function Dashboard({ open, contents, setContents, handleFavChange
                         })}
                     </div>
                     <div className="flex justify-between">
-                        <div className="ml-[2vw] text-[35px] font-bold">Welcome back, Prashant</div>
+                        <div className="ml-[2vw] text-[35px] font-bold">Welcome back!</div>
                         <div className='flex '>
                             <div className='mt-2'><SummaryCard /></div>
                             <div className="flex ml-[2vw] mt-[2vh] text-[35px] ">

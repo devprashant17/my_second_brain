@@ -274,7 +274,7 @@ export default function PostCard(props:any){
                         <div className='flex'>
                             <Clock5 className='text-[#757A70] h-3 w-3 mt-[3px] mr-2' />
                             <div className='text-[12px] text-[#757A70]'>{timeElapsed(props.createdAt)}</div>
-                            <a href={props.link}><ExternalLink className='text-[#757A70] h-4 w-4 ml-2 ' /></a>
+                            <a href={props.link} target="_blank"><ExternalLink className='text-[#757A70] h-4 w-4 ml-2 ' /></a>
                         </div>
                     </div>
                 </div>
